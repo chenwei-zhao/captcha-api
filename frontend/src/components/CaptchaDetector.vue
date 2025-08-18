@@ -70,6 +70,13 @@
         <p>坐标: 左上角({{ result.box[0] }}, {{ result.box[1] }}) - 右下角({{ result.box[2] }}, {{ result.box[3] }})</p>
       </div>
     </div>
+
+    <!-- 新增外链按钮 -->
+    <div class="external-links">
+      <h3 class="external-title">👇👇 了解更多 👇👇</h3> <!-- 新增标题 -->
+      <a href="https://pypi.org/project/captcha-recognizer/" target="_blank" rel="noopener noreferrer" class="external-link">PyPi captcha-recognizer</a>
+      <a href="https://github.com/chenwei-zhao/captcha-recognizer" target="_blank" rel="noopener noreferrer" class="external-link">GitHub captcha-recognizer</a>
+    </div>
   </div>
 </template>
 
@@ -522,5 +529,34 @@ input[type="file"] {
   font-size: 12px;
   font-weight: 600;
   z-index: 1;
+}
+
+.external-links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column; /* 修改为垂直排列 */
+  align-items: center;
+  gap: 10px; /* 调整间距 */
+}
+
+.external-title { /* 新增样式 */
+  font-size: 14px;
+  color: #718096;
+  text-align: center;
+  margin: 0 0 8px 0;
+}
+
+.external-link {
+  background: #EDF2F7;
+  color: #2D3748;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.external-link:hover {
+  background: #E2E8F0;
 }
 </style>
