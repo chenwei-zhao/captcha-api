@@ -33,23 +33,6 @@
         </div>
       </div>
 
-      <div class="options-section">
-        <div class="option">
-          <label>API版本:</label>
-          <select v-model="version">
-            <option value="V1">V1</option>
-            <option value="V2">V2</option>
-          </select>
-        </div>
-
-        <div class="option">
-          <label>图片类型:</label>
-          <select v-model="imageType">
-            <option value="background">Background</option>
-            <option value="screenshot">Screenshot</option>
-          </select>
-        </div>
-      </div>
 
       <button class="process-btn" @click="processCaptcha" :disabled="!file || isProcessing">
         <span v-if="isProcessing">识别中...</span>
@@ -92,9 +75,7 @@ export default {
       isProcessing: false,
       error: null,
       result: null,
-      calculatedBox: null,
-      version: 'V2',
-      imageType: 'background'
+      calculatedBox: null
     };
   },
   methods: {
@@ -135,8 +116,6 @@ export default {
 
       const formData = new FormData();
       formData.append('file', this.file);
-      formData.append('version', this.version);
-      formData.append('image_type', this.imageType);
 
       let apiUrl = import.meta.env.VITE_API_URL
       let url = `${apiUrl}/captcha`
@@ -232,33 +211,6 @@ export default {
   color: #4A5568;
 }
 
-
-.options-section {
-  display: flex;
-  gap: 20px;
-  margin: 20px 0;
-}
-
-.option {
-  flex: 1;
-}
-
-.option label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-  color: #4A5568;
-}
-
-.option select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #E2E8F0;
-  border-radius: 6px;
-  background: white;
-  font-size: 14px;
-}
-
 .captcha-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -270,12 +222,6 @@ h1 {
   text-align: center;
   color: #2D3748;
   margin-bottom: 10px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #718096;
-  margin-bottom: 40px;
 }
 
 .upload-section {
@@ -326,14 +272,6 @@ input[type="file"] {
   display: flex;
   align-items: center;
   gap: 20px;
-}
-
-.thumbnail {
-  width: 80px;
-  height: 80px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #EDF2F7;
 }
 
 .thumbnail img {
@@ -416,25 +354,6 @@ input[type="file"] {
   border-bottom: 1px solid #E2E8F0;
 }
 
-.stats {
-  display: flex;
-  gap: 20px;
-  color: #718096;
-  font-size: 14px;
-}
-
-.image-results {
-  margin-bottom: 30px;
-}
-
-.image-container {
-  background: #F7FAFC;
-  border-radius: 8px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
 .image-wrapper {
   position: relative;
@@ -467,11 +386,6 @@ input[type="file"] {
   color: white;
 }
 
-.image-caption {
-  color: #718096;
-  font-size: 14px;
-  text-align: center;
-}
 
 .results-details h3 {
   margin-top: 30px;
@@ -479,46 +393,6 @@ input[type="file"] {
   color: #2D3748;
 }
 
-.results-table {
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.table-header, .table-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr 2fr 1fr;
-  padding: 12px 15px;
-  align-items: center;
-}
-
-.table-header {
-  background: #F7FAFC;
-  font-weight: 600;
-  color: #2D3748;
-}
-
-.table-row {
-  border-top: 1px solid #E2E8F0;
-}
-
-.table-row:nth-child(even) {
-  background: #F7FAFC;
-}
-
-.confidence-bar {
-  background: #EDF2F7;
-  height: 24px;
-  border-radius: 4px;
-  position: relative;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: #4299E1;
-  transition: width 0.5s ease;
-}
 
 .confidence-bar span {
   position: absolute;
