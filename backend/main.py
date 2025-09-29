@@ -1,4 +1,3 @@
-from enum import Enum
 from typing import List
 
 import cv2
@@ -19,15 +18,9 @@ app.add_middleware(
 )
 
 
-
 @app.get("/")
 def hello_captcha():
     return {"Hello": "Captcha"}
-
-
-class ImageTypeEnum(str, Enum):
-    BACKGROUND = "background"
-    SCREENSHOT = "screenshot"
 
 
 class DetectionResult(BaseModel):

@@ -1,2 +1,2 @@
-captcha-recognizer==1.0.0
+captcha-recognizer==1.0.1
 fastapi[standard]
