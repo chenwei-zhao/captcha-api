@@ -1,3 +1,5 @@
+
+
 # captcha-api
 
 基于Vue + FastAPI 搭建的验证码识别演示平台
@@ -17,7 +19,7 @@
 ```shell
 cd frontend
 npm install
-npm run dev/build
+npm run dev
 ```
 
 # 启动后端服务
